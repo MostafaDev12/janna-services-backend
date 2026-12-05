@@ -4,6 +4,19 @@
     Require all denied
 </FilesMatch>
 
+# Defense in depth: never serve archives, dumps, logs, backups or key material,
+# wherever they sit under the document root (incl. sub-folders that have their
+# own .htaccess and so bypass the rewrite into public/).
+<FilesMatch "\.(zip|gz|tgz|tar|7z|rar|sql|bak|old|orig|log|key|pem|p12|pfx|jks|keystore)$|^error_log$">
+    Require all denied
+</FilesMatch>
+
+# Legacy unrelated app kept in ./raqmia: its framework storage (sessions, OAuth keys)
+# must never be web-readable.
+<IfModule mod_alias.c>
+    RedirectMatch 403 "(?i)^/raqmia/project/storage/"
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 

@@ -101,3 +101,14 @@ php artisan view:clear
 ```
 
 The new columns are harmless when left in place: the old code never reads them. To remove them anyway, run `php artisan migrate:rollback --step=2`. This drops only `search_name`, `search_text` and `menu_url`, and any menu links entered since the deploy are lost. As a last resort, restore `db.sql.gz`.
+
+## Post-deploy hardening (2026-12-05)
+
+Applied on the live account `newcangrow` (`/home/newcangrow/public_html`), backups in `~/backups/janna-20261205-predeploy` (mode 700):
+
+- `.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://janna.af-devops.xyz`. Nothing else changed. Backup: `env.before-hardening.bak`. The site has no config cache.
+- `.htaccess` (repo root, committed): security block that denies archive/dump/log/key/keystore extensions and `error_log` in the project and every subfolder, and returns 403 for `raqmia/project/storage/`. Reason: the unused `raqmia/` app has its own `.htaccess` with `RewriteEngine On`, so it bypassed the root rewrite and served private files. Verify after deploying: `curl -s -o /dev/null -w '%{http_code}' https://janna.af-devops.xyz/janna-backend.zip` must be 404, and `/` and `/api/settings` must be 200. Roll back with `root.htaccess.before-security.bak`.
+- Settings logo replaced by an optimized 512x512 PNG (new file name, so caches refresh); only `app_settings.logo` was repointed. Original file kept. Rollback SQL: `logo-rollback.sql`.
+- `resources/views/legal/privacy.blade.php`: log-retention sentence corrected (Laravel's `single` log has no rotation; cPanel archives access logs monthly; no fixed period is set). Previous version: `privacy.blade.php.before-retention-wording`.
+
+Open: `LOG_LEVEL=debug` and the unrotated `single` log channel; `.env` mode 644; contents of `raqmia/` and `janna-backend.zip` left in place for the owner to decide.

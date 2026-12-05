@@ -192,7 +192,7 @@
                 <p>تنتقل البيانات بين التطبيق وخادمنا عبر اتصال مشفّر (HTTPS)، وطلبات HTTP العادية تُحوَّل تلقائيًا إلى HTTPS. ومع ذلك فلا توجد طريقة نقل أو تخزين آمنة بنسبة 100%، ولا يمكننا ضمان الأمان المطلق.</p>
 
                 <h2>9. الاحتفاظ بالبيانات</h2>
-                <p>تُحتفظ سجلات الخادم للمدة اللازمة للأمان واكتشاف الأعطال فقط، وتُزال وفق دورة حذف السجلات المعتادة لدى شركة الاستضافة. تُحفظ رسائل نموذج التواصل إلى أن يتم الرد عليها وانتفاء الحاجة إليها أو إلى أن تطلب حذفها. بيانات المفضلة والتفضيلات لا نملكها لأنها على جهازك.</p>
+                <p>تُستخدم سجلات الخادم للأمان واكتشاف الأعطال فقط، ولا نحدد حاليًا مدة احتفاظ ثابتة لها؛ تُؤرشف سجلات الوصول شهريًا على الخادم، ويُحذف ما لم تعد هناك حاجة إليه. للاستفسار أو لطلب حذف بياناتك تواصل معنا. تُحفظ رسائل نموذج التواصل إلى أن يتم الرد عليها وانتفاء الحاجة إليها أو إلى أن تطلب حذفها. بيانات المفضلة والتفضيلات لا نملكها لأنها على جهازك.</p>
 
                 <h2>10. خصوصية الأطفال</h2>
                 <p>جنّة للخدمات دليل للجمهور العام و<strong>ليس موجهًا للأطفال دون سن 13 عامًا</strong> (أو السن الأدنى المعادل في بلدك). ولا نجمع عن قصد معلومات شخصية من الأطفال. إذا اعتقدت أن طفلًا أرسل بيانات شخصية عبر نموذج التواصل فراسلنا لإزالتها.</p>
@@ -261,7 +261,7 @@
                 <p>Data travels between the App and our server over an encrypted HTTPS connection, and plain HTTP requests are automatically redirected to HTTPS. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
 
                 <h2>9. Data Retention</h2>
-                <p>Server logs are kept only as long as needed for security and troubleshooting and are removed by the hosting provider's regular log rotation. Contact-form messages are kept until they have been answered and are no longer needed, or until you ask us to delete them. Favorites and preferences are on your device, so we do not hold them.</p>
+                <p>Server logs are used only for security and troubleshooting. We do not currently set a fixed retention period for them: access logs are archived monthly on the server, and logs that are no longer needed are deleted. Contact us with any question or to ask for your data to be deleted. Contact-form messages are kept until they have been answered and are no longer needed, or until you ask us to delete them. Favorites and preferences are on your device, so we do not hold them.</p>
 
                 <h2>10. Children's Privacy</h2>
                 <p>Janna Services is a general-audience directory and is <strong>not directed to children under 13</strong> (or the equivalent minimum age in your country). We do not knowingly collect personal information from children. If you believe a child has submitted personal data through the contact form, please contact us so we can remove it.</p>
