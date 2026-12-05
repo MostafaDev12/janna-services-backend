@@ -137,144 +137,146 @@
         <a href="{{ $toggleUrl }}" class="lang-toggle" rel="alternate" hreflang="{{ $otherLang }}">{{ $toggleLbl }}</a>
         <h1>{{ $isRtl ? 'سياسة الخصوصية' : 'Privacy Policy' }}</h1>
         <div class="brand">{{ $isRtl ? 'جنّة للخدمات' : 'Janna Services' }}</div>
-        <div class="updated">{{ $isRtl ? 'آخر تحديث: 21 مايو 2026' : 'Last updated: May 21, 2026' }}</div>
+        <div class="updated">{{ $isRtl ? 'آخر تحديث: 5 ديسمبر 2026' : 'Last updated: December 5, 2026' }}</div>
     </header>
 
     <main class="legal-wrap">
         <article class="legal-card">
             @if ($isRtl)
                 <div class="legal-intro">
-                    <strong>جنّة للخدمات</strong> ("نحن"، أو "التطبيق") هو دليل خدمات مجتمعي يساعد المستخدمين على اكتشاف مزودي الخدمات والفئات والأرقام المهمة والإعلانات والعروض. توضح سياسة الخصوصية هذه أنواع المعلومات التي قد يجمعها التطبيق، وكيفية استخدامها، والخيارات المتاحة لك. باستخدامك للتطبيق فإنك توافق على الممارسات الموضحة أدناه.
+                    <strong>جنّة للخدمات</strong> (ويظهر على Google Play باسم "Janna October Services") ("نحن" أو "التطبيق") هو دليل خدمات مجتمعي يساعدك على اكتشاف مزودي الخدمات والأقسام والأرقام المهمة، ويتوفر كتطبيق أندرويد وكموقع إلكتروني على <strong>janna.af-devops.xyz</strong>. توضح هذه السياسة بدقة ما يجمعه التطبيق والموقع فعلًا، وكيف نستخدمه، وما هو متاح لك.
                 </div>
 
-                <h2>1. المعلومات التي قد نجمعها</h2>
-                <p>صُمم التطبيق ليعمل دون الحاجة إلى إنشاء حساب أو مشاركة بيانات شخصية حساسة. ومع ذلك، قد نجمع معلومات محدودة ضمن الفئات التالية:</p>
+                <h2>1. ملخص سريع</h2>
                 <ul>
-                    <li><strong>المعلومات التي تقدمها طوعًا</strong> — مثل الرسائل أو الملاحظات أو أي تفاصيل تختار مشاركتها عند التواصل معنا عبر البريد الإلكتروني أو أي نموذج داخل التطبيق.</li>
-                    <li><strong>بيانات استخدام التطبيق</strong> — مثل الصفحات أو الشاشات التي تتم زيارتها، والفئات أو مزودي الخدمة الذين يتم تصفحهم، وكلمات البحث، وأحداث التفاعل الأساسية المستخدمة لتحسين محتوى التطبيق وأدائه.</li>
-                    <li><strong>معلومات الجهاز</strong> — تفاصيل غير معرّفة بهويتك مثل طراز الجهاز، وإصدار نظام التشغيل، وإصدار التطبيق، واللغة، والمنطقة، وتشخيصات الأعطال.</li>
-                    <li><strong>بيانات إجراءات التواصل</strong> — عند الضغط للاتصال أو إرسال رسالة عبر واتساب أو فتح موقع إلكتروني أو استخدام أي رابط خارجي، قد يتم تسجيل هذا الإجراء بشكل مجهول لقياس استخدام الميزة. أما محتوى تلك المكالمات أو الرسائل فلا يكون مرئيًا لنا ولا نقوم بتخزينه.</li>
-                </ul>
-                <p>التطبيق <strong>لا يجمع بيانات شخصية حساسة</strong> (مثل وثائق الهوية الحكومية أو التفاصيل المالية أو الموقع الدقيق أو المعلومات الصحية) ما لم تقدمها بنفسك صراحةً.</p>
-
-                <h2>2. كيف نستخدم المعلومات</h2>
-                <p>تُستخدم أي بيانات نجمعها فقط من أجل:</p>
-                <ul>
-                    <li>تشغيل ميزات التطبيق والقوائم وصيانتها وتحسينها.</li>
-                    <li>فهم الفئات ومزودي الخدمات والمحتوى الأكثر فائدة للمستخدمين.</li>
-                    <li>اكتشاف الأخطاء والأعطال والمشكلات التقنية وإصلاحها.</li>
-                    <li>الرد على استفساراتك وطلبات الدعم الخاصة بك.</li>
-                    <li>الامتثال للقوانين المعمول بها والحماية من إساءة الاستخدام.</li>
+                    <li>لا يتطلب التطبيق حسابًا أو تسجيلًا، ولا يطلب اسمك أو رقم هاتفك أو بريدك الإلكتروني أو موقعك الدقيق.</li>
+                    <li>لا يحتوي التطبيق على إعلانات، ولا على أدوات تحليلات أو إبلاغ عن الأعطال.</li>
+                    <li>اللغة التي تختارها وقائمة مفضلتك تُحفظ على جهازك فقط ولا تُرسل إلينا.</li>
+                    <li>يستقبل خادمنا بيانات الطلبات المعتادة (مثل عنوان IP ووقت الطلب والعنوان المطلوب، وقد يتضمن كلمات البحث).</li>
+                    <li>نموذج "تواصل معنا" في الموقع الإلكتروني يحفظ ما تكتبه فيه.</li>
                 </ul>
 
-                <h2>3. مزودو الخدمات الخارجيون</h2>
-                <p>يعرض تطبيق جنّة للخدمات مزودي خدمات خارجيين مستقلين لتسهيل وصولك إليهم. <strong>نحن لا نقدم</strong> الخدمات المدرجة بأنفسنا. عند تواصلك مع أي مزود عبر الهاتف أو واتساب أو الموقع الإلكتروني أو أي رابط خارجي آخر، فإنك تتعامل مباشرة مع ذلك الطرف الخارجي. ويخضع تعامله مع معلوماتك لسياساته الخاصة وليس لهذه السياسة. ونحن غير مسؤولين عن سلوك مزودي الخدمات الخارجيين أو أسعارهم أو جودتهم أو ممارسات الخصوصية لديهم.</p>
-
-                <h2>4. الروابط الخارجية</h2>
-                <p>قد يحتوي التطبيق على روابط لمواقع ويب خارجية أو صفحات وسائل التواصل الاجتماعي أو تطبيقات خارجية (مثل تطبيق الاتصال في هاتفك أو واتساب أو المتصفح). بمجرد مغادرتك للتطبيق عبر أي رابط خارجي، لم تعد سياسة الخصوصية هذه سارية. ونحن نشجعك على مراجعة إشعارات الخصوصية الخاصة بتلك الوجهات الخارجية.</p>
-
-                <h2>5. التحليلات والتشخيصات</h2>
-                <p>قد نستخدم أدوات تحليلية وأدوات الإبلاغ عن الأعطال القياسية لفهم أنماط الاستخدام والاستقرار العام. قد تجمع هذه الأدوات بيانات مجهولة أو شبه مجهولة عن الجهاز والاستخدام وفقًا لشروط الخصوصية الخاصة بها. ولا تُستخدم أي من البيانات المجمعة لتعريف هويتك شخصيًا.</p>
-
-                <h2>6. مشاركة البيانات</h2>
-                <p>نحن لا نبيع أو نؤجر أو نتاجر بمعلوماتك الشخصية. وقد نشارك معلومات محدودة فقط في الحالات التالية:</p>
+                <h2>2. المعلومات التي يعالجها التطبيق</h2>
                 <ul>
-                    <li>عندما يقتضي القانون ذلك، أو بأمر من محكمة، أو بطلب حكومي صحيح.</li>
-                    <li>عند الضرورة لحماية حقوق جنّة للخدمات ومستخدميها والجمهور وسلامتهم وممتلكاتهم.</li>
-                    <li>عند العمل مع مزودي خدمات موثوقين (مثل الاستضافة أو التحليلات) ضمن التزامات سرية مناسبة.</li>
+                    <li><strong>طلبات الخادم</strong> — عند فتح القوائم أو تفاصيل مزود الخدمة أو الصور أو عند البحث، يرسل التطبيق طلبًا إلى خادمنا يتضمن لغة التطبيق (عربي/إنجليزي) ورقم الصفحة وأي كلمات بحث تكتبها. تسجّل سجلات الخادم المعتادة عنوان IP ووقت الطلب والعنوان المطلوب (بما فيه كلمات البحث) ونوع التطبيق/المتصفح، لأغراض الأمان واكتشاف الأعطال وتشغيل الخدمة. لا نستخدم هذه السجلات لتحديد هويتك أو لبناء ملف عنك.</li>
+                    <li><strong>بيانات محفوظة على جهازك فقط</strong> — اللغة المختارة، وقائمة المفضلة، وصور مخزنة مؤقتًا لتسريع العرض. لا تُرسل إلينا، وتُحذف بمسح بيانات التطبيق أو إلغاء تثبيته.</li>
+                    <li><strong>الأذونات</strong> — يطلب التطبيق إذن الوصول إلى الإنترنت فقط.</li>
+                    <li><strong>أزرار الاتصال وواتساب والموقع والمنيو</strong> — الضغط عليها يفتح تطبيق الهاتف أو واتساب أو الخرائط أو المتصفح على جهازك. لا يصلنا شيء عن هذه الإجراءات ولا نسجلها، ولا نرى محتوى المكالمات أو الرسائل.</li>
                 </ul>
 
-                <h2>7. أمان البيانات</h2>
-                <p>نطبّق إجراءات تقنية وتنظيمية معقولة لحماية المعلومات التي تتم معالجتها من خلال التطبيق. ومع ذلك، فلا توجد طريقة نقل عبر الإنترنت أو تخزين إلكتروني آمنة بنسبة 100%، ولا يمكننا ضمان الأمان المطلق.</p>
+                <h2>3. الموقع الإلكتروني</h2>
+                <ul>
+                    <li><strong>ملفات تعريف الارتباط (Cookies)</strong> — يستخدم الموقع ملف جلسة (لتذكر لغتك وتشغيل الموقع) وملف أمان لحماية النماذج من الاختراق. لا نستخدم ملفات تعريف ارتباط للإعلانات أو التتبع.</li>
+                    <li><strong>نموذج تواصل معنا</strong> — إذا أرسلت رسالة نحفظ ما تكتبه (الاسم ووسيلة التواصل وكلاهما اختياري، والعنوان ونص الرسالة) في قاعدة بياناتنا ليطّلع عليها مسؤولو الموقع للرد عليك. يمكنك طلب حذف رسالتك عبر البريد الإلكتروني أدناه.</li>
+                    <li><strong>موارد من أطراف خارجية</strong> — تحمّل صفحات الموقع الخطوط وملفات التنسيق والأيقونات من شبكات توصيل عامة (Google Fonts وjsDelivr)، لذلك قد تتلقى هذه الجهات عنوان IP ومعلومات المتصفح عند تحميل الصفحة وفق سياساتها الخاصة.</li>
+                </ul>
 
-                <h2>8. الاحتفاظ بالبيانات</h2>
-                <p>نحتفظ بالبيانات فقط للمدة اللازمة لتقديم التطبيق، والامتثال لالتزاماتنا القانونية، وحل النزاعات، وتطبيق اتفاقياتنا. وقد يتم الاحتفاظ بالبيانات المجهولة والمجمّعة لفترة أطول لدعم التحليلات والتحسينات.</p>
+                <h2>4. كيف نستخدم المعلومات</h2>
+                <ul>
+                    <li>تشغيل التطبيق والموقع وصيانتهما وتأمينهما.</li>
+                    <li>اكتشاف الأخطاء والمشكلات التقنية وإساءة الاستخدام وإصلاحها.</li>
+                    <li>الرد على رسائلك عبر نموذج التواصل أو البريد الإلكتروني.</li>
+                    <li>الامتثال للقوانين المعمول بها.</li>
+                </ul>
 
-                <h2>9. خصوصية الأطفال</h2>
-                <p>تطبيق جنّة للخدمات هو دليل موجه للجمهور العام و<strong>ليس موجهًا للأطفال دون سن 13 عامًا</strong> (أو السن الأدنى المعادل في ولايتك القضائية). ونحن لا نجمع عن قصد معلومات شخصية من الأطفال. إذا كنت تعتقد أن طفلًا قد قدّم بيانات شخصية عبر التطبيق، يُرجى التواصل معنا لإزالتها على الفور.</p>
+                <h2>5. مزودو الخدمات الخارجيون</h2>
+                <p>يعرض التطبيق مزودي خدمات مستقلين لتسهيل وصولك إليهم، وبيانات النشاط التجاري المعروضة (الاسم والعنوان والهاتف) هي بيانات تجارية للعرض العام. <strong>نحن لا نقدم</strong> الخدمات المدرجة بأنفسنا. عند تواصلك مع أي مزود عبر الهاتف أو واتساب أو الموقع أو أي رابط خارجي فإنك تتعامل مباشرة مع ذلك الطرف، وتخضع معلوماتك لسياساته وليس لهذه السياسة. ولسنا مسؤولين عن سلوكه أو أسعاره أو جودة خدماته أو ممارسات الخصوصية لديه.</p>
 
-                <h2>10. حقوقك</h2>
-                <p>بناءً على موقعك الجغرافي، قد تتمتع بحقوق الوصول إلى معلوماتك الشخصية أو تصحيحها أو حذفها أو تقييد معالجتها، والاعتراض على استخدامات معينة. لممارسة أي من هذه الحقوق، يُرجى التواصل معنا عبر التفاصيل الواردة أدناه. وسنرد عليك خلال فترة زمنية معقولة ووفقًا للقانون المعمول به.</p>
+                <h2>6. الروابط الخارجية والمنيو الإلكتروني</h2>
+                <p>قد يتضمن التطبيق والموقع روابط لمواقع أو منصات خارجية، ومنها رابط "عرض المنيو الإلكتروني" الذي يضيفه بعض مزودي الخدمة ويفتح موقعًا خارجيًا في المتصفح. بمجرد مغادرتك لتطبيقنا أو موقعنا عبر أي رابط خارجي لا تسري هذه السياسة، ونوصي بمراجعة سياسة الخصوصية في الجهة التي تفتحها.</p>
 
-                <h2>11. الأذونات التي يستخدمها التطبيق</h2>
-                <p>قد يطلب التطبيق فقط أذونات الجهاز اللازمة لتقديم ميزاته الأساسية — على سبيل المثال، فتح تطبيق الاتصال لإجراء مكالمة، أو فتح واتساب لإرسال رسالة، أو فتح المتصفح لزيارة موقع أحد مزودي الخدمة. ويمكنك إدارة هذه الأذونات في أي وقت من إعدادات جهازك.</p>
+                <h2>7. مشاركة البيانات</h2>
+                <p>لا نبيع معلوماتك الشخصية ولا نؤجرها ولا نتاجر بها، ولا نشاركها لأغراض إعلانية. قد تعالج شركة الاستضافة بيانات الخادم نيابةً عنا لتشغيل الخدمة، وقد نكشف عن معلومات محدودة عندما يقتضي القانون أو أمر قضائي ذلك، أو عند الضرورة لحماية حقوق المستخدمين والجمهور وسلامتهم.</p>
+
+                <h2>8. أمان البيانات</h2>
+                <p>تنتقل البيانات بين التطبيق وخادمنا عبر اتصال مشفّر (HTTPS)، وطلبات HTTP العادية تُحوَّل تلقائيًا إلى HTTPS. ومع ذلك فلا توجد طريقة نقل أو تخزين آمنة بنسبة 100%، ولا يمكننا ضمان الأمان المطلق.</p>
+
+                <h2>9. الاحتفاظ بالبيانات</h2>
+                <p>تُحتفظ سجلات الخادم للمدة اللازمة للأمان واكتشاف الأعطال فقط، وتُزال وفق دورة حذف السجلات المعتادة لدى شركة الاستضافة. تُحفظ رسائل نموذج التواصل إلى أن يتم الرد عليها وانتفاء الحاجة إليها أو إلى أن تطلب حذفها. بيانات المفضلة والتفضيلات لا نملكها لأنها على جهازك.</p>
+
+                <h2>10. خصوصية الأطفال</h2>
+                <p>جنّة للخدمات دليل للجمهور العام و<strong>ليس موجهًا للأطفال دون سن 13 عامًا</strong> (أو السن الأدنى المعادل في بلدك). ولا نجمع عن قصد معلومات شخصية من الأطفال. إذا اعتقدت أن طفلًا أرسل بيانات شخصية عبر نموذج التواصل فراسلنا لإزالتها.</p>
+
+                <h2>11. حقوقك</h2>
+                <p>بحسب بلدك، قد يحق لك طلب الاطلاع على بياناتك الشخصية أو تصحيحها أو حذفها أو تقييد معالجتها. يمكنك مراسلتنا على العنوان أدناه، وسنرد خلال مدة معقولة ووفقًا للقانون المعمول به. يمكنك أيضًا حذف بيانات المفضلة واللغة بمسح بيانات التطبيق من إعدادات جهازك.</p>
 
                 <h2>12. المستخدمون الدوليون</h2>
-                <p>إذا كنت تستخدم التطبيق من خارج البلد الذي يتم تشغيله منه، فأنت تدرك أن معلوماتك قد يتم نقلها وتخزينها ومعالجتها في ولاية قضائية أخرى ذات قوانين حماية بيانات مختلفة.</p>
+                <p>إذا استخدمت التطبيق من خارج البلد الذي يعمل منه الخادم، فإنك تدرك أن معلوماتك قد تُنقل وتُعالج في ولاية قضائية أخرى ذات قوانين مختلفة لحماية البيانات.</p>
 
                 <h2>13. التغييرات على هذه السياسة</h2>
-                <p>قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر لتعكس التغييرات في التطبيق أو القوانين المعمول بها. وسيعكس تاريخ "آخر تحديث" في الأعلى دائمًا أحدث مراجعة. وسيتم إبراز التغييرات الجوهرية داخل التطبيق عند الاقتضاء. ويُعد استمرارك في استخدام التطبيق بعد التحديث قبولًا للسياسة المعدلة.</p>
+                <p>قد نحدّث هذه السياسة لتعكس التغييرات في التطبيق أو الموقع أو القوانين. يوضح تاريخ "آخر تحديث" في الأعلى أحدث مراجعة، ويُعد استمرارك في الاستخدام بعد التحديث قبولًا للسياسة المعدلة.</p>
 
                 <h2>14. تواصل معنا</h2>
-                <p>إذا كان لديك أي أسئلة أو طلبات أو مخاوف حول سياسة الخصوصية هذه أو بياناتك، يُرجى التواصل معنا:</p>
+                <p>لأي أسئلة أو طلبات تخص هذه السياسة أو بياناتك:</p>
                 <ul>
                     <li>البريد الإلكتروني: <a href="mailto:mostafa@vowalaa.com">mostafa@vowalaa.com</a></li>
                  </ul>
             @else
                 <div class="legal-intro">
-                    <strong>Janna Services</strong> ("we", "our", or "the App") is a community services directory that helps users discover service providers, categories, important numbers, banners, and offers. This Privacy Policy explains what information the App may collect, how it is used, and the choices available to you. By using the App, you agree to the practices described below.
+                    <strong>Janna Services</strong> (listed on Google Play as "Janna October Services") ("we", "our", or "the App") is a community services directory that helps you discover service providers, categories and important numbers. It is available as an Android app and as a website at <strong>janna.af-devops.xyz</strong>. This policy describes exactly what the App and the website actually collect, how it is used, and the choices you have.
                 </div>
 
-                <h2>1. Information We May Collect</h2>
-                <p>The App is designed to operate without requiring you to create an account or share sensitive personal data. We may, however, collect limited information in the following categories:</p>
+                <h2>1. Summary</h2>
                 <ul>
-                    <li><strong>Information you provide voluntarily</strong> — such as messages, feedback, or any details you choose to share when contacting us via email or any in-app form.</li>
-                    <li><strong>App usage data</strong> — pages or screens viewed, categories or providers browsed, search terms, and basic interaction events used to improve the App's content and performance.</li>
-                    <li><strong>Device information</strong> — non-identifying details such as device model, operating system version, app version, language, region, and crash diagnostics.</li>
-                    <li><strong>Contact action data</strong> — when you tap to call, send a WhatsApp message, open a website, or use any external link, the action itself may be logged anonymously to measure feature usage. The content of those calls or messages is <em>not</em> visible to or stored by us.</li>
-                </ul>
-                <p>The App <strong>does not collect sensitive personal data</strong> (such as government IDs, financial details, precise location, or health information) unless you explicitly provide it to us yourself.</p>
-
-                <h2>2. How We Use Information</h2>
-                <p>Any data we collect is used solely to:</p>
-                <ul>
-                    <li>Operate, maintain, and improve the App's features and listings.</li>
-                    <li>Understand which categories, providers, and content are most useful to users.</li>
-                    <li>Detect and fix bugs, crashes, and technical issues.</li>
-                    <li>Respond to your inquiries and support requests.</li>
-                    <li>Comply with applicable laws and protect against misuse.</li>
+                    <li>The App needs no account or sign-up and does not ask for your name, phone number, email address or precise location.</li>
+                    <li>The App contains no advertising and no analytics or crash-reporting tools.</li>
+                    <li>Your language choice and your favorites are stored on your device only and are never sent to us.</li>
+                    <li>Our server receives ordinary request data (such as IP address, time and the requested address, which can include search words).</li>
+                    <li>The website's contact form stores what you type into it.</li>
                 </ul>
 
-                <h2>3. Third-Party Service Providers</h2>
-                <p>Janna Services lists independent third-party service providers for your convenience. We <strong>do not</strong> provide the listed services ourselves. When you contact a provider via phone, WhatsApp, website, or any other external link, you are engaging directly with that third party. Their handling of your information is governed by their own policies, not by this one. We are not responsible for the conduct, pricing, quality, or privacy practices of third-party providers.</p>
-
-                <h2>4. External Links</h2>
-                <p>The App may contain links to external websites, social media pages, or external apps (for example, your phone dialer, WhatsApp, or a browser). Once you leave the App through any external link, this Privacy Policy no longer applies. We encourage you to review the privacy notices of those external destinations.</p>
-
-                <h2>5. Analytics &amp; Diagnostics</h2>
-                <p>We may use standard analytics and crash-reporting tools to understand aggregate usage patterns and stability. These tools may collect anonymous or pseudonymous device and usage data in line with their own privacy terms. No data collected is used to identify you personally.</p>
-
-                <h2>6. Data Sharing</h2>
-                <p>We do not sell, rent, or trade your personal information. We may share limited information only when:</p>
+                <h2>2. What the App Processes</h2>
                 <ul>
-                    <li>Required by law, court order, or a valid government request.</li>
-                    <li>Necessary to protect the rights, safety, or property of Janna Services, our users, or the public.</li>
-                    <li>Working with trusted service providers (e.g., hosting or analytics) under appropriate confidentiality obligations.</li>
+                    <li><strong>Requests to our server</strong> — when you open lists, provider details or images, or search, the App sends a request to our server that includes the app language (Arabic/English), a page number and any search words you type. Standard server logs record the IP address, date and time, requested address (including search words) and the app/browser type, for security, troubleshooting and running the service. We do not use these logs to identify you or to build a profile of you.</li>
+                    <li><strong>Stored on your device only</strong> — your selected language, your favorites list, and cached images that make screens load faster. These are not sent to us and are removed when you clear the App's data or uninstall it.</li>
+                    <li><strong>Permissions</strong> — the App requests internet access only.</li>
+                    <li><strong>Call, WhatsApp, location and menu buttons</strong> — tapping them opens your phone app, WhatsApp, maps or browser on your device. We receive no information about these actions, we do not log them, and we cannot see the content of calls or messages.</li>
                 </ul>
 
-                <h2>7. Data Security</h2>
-                <p>We apply reasonable technical and organizational measures to protect the information processed through the App. However, no method of transmission over the internet or electronic storage is completely secure, and we cannot guarantee absolute security.</p>
+                <h2>3. The Website</h2>
+                <ul>
+                    <li><strong>Cookies</strong> — the website uses a session cookie (to remember your language and operate the site) and a security cookie that protects forms against forgery. We do not use advertising or tracking cookies.</li>
+                    <li><strong>Contact form</strong> — if you send a message, we store what you enter (name and contact detail, both optional, plus the subject and message) in our database so site administrators can read and reply to it. You can ask us to delete your message using the email address below.</li>
+                    <li><strong>Third-party resources</strong> — website pages load fonts, style sheets and icons from public content delivery networks (Google Fonts and jsDelivr), so those providers may receive your IP address and browser details when a page loads, under their own policies.</li>
+                </ul>
 
-                <h2>8. Data Retention</h2>
-                <p>We retain data only for as long as necessary to provide the App, comply with our legal obligations, resolve disputes, and enforce our agreements. Anonymous and aggregated data may be retained for longer to support analytics and improvements.</p>
+                <h2>4. How We Use Information</h2>
+                <ul>
+                    <li>To operate, maintain and secure the App and website.</li>
+                    <li>To detect and fix bugs, technical problems and misuse.</li>
+                    <li>To reply to your messages sent through the contact form or by email.</li>
+                    <li>To comply with applicable law.</li>
+                </ul>
 
-                <h2>9. Children's Privacy</h2>
-                <p>Janna Services is a general-audience directory and is <strong>not directed to children under 13</strong> (or the equivalent minimum age in your jurisdiction). We do not knowingly collect personal information from children. If you believe a child has provided personal data through the App, please contact us so we can promptly remove it.</p>
+                <h2>5. Third-Party Service Providers</h2>
+                <p>The App lists independent third-party service providers for your convenience. The business details shown (name, address, phone) are business information published for the public. We <strong>do not</strong> provide the listed services ourselves. When you contact a provider by phone, WhatsApp, website or any other external link, you are dealing directly with that third party, and their policies — not this one — govern your information. We are not responsible for their conduct, prices, quality or privacy practices.</p>
 
-                <h2>10. Your Rights</h2>
-                <p>Depending on your location, you may have rights to access, correct, delete, or restrict the processing of your personal information, and to object to certain uses. To exercise any of these rights, please contact us using the details below. We will respond within a reasonable timeframe and in accordance with applicable law.</p>
+                <h2>6. External Links and Online Menus</h2>
+                <p>The App and website may contain links to external websites or platforms, including the "View Online Menu" link that some providers add, which opens an external site in your browser. Once you leave our App or website through an external link, this policy no longer applies, and we encourage you to review the privacy notice of the site you open.</p>
 
-                <h2>11. Permissions Used by the App</h2>
-                <p>The App may request only the device permissions needed to deliver its core features — for example, opening the phone dialer to place a call, opening WhatsApp to send a message, or opening your browser to visit a provider's website. You can manage these permissions at any time in your device settings.</p>
+                <h2>7. Data Sharing</h2>
+                <p>We do not sell, rent or trade your personal information, and we do not share it for advertising. Our hosting provider processes server data on our behalf to run the service. We may disclose limited information where required by law or a valid court or government order, or where necessary to protect the rights and safety of users and the public.</p>
+
+                <h2>8. Data Security</h2>
+                <p>Data travels between the App and our server over an encrypted HTTPS connection, and plain HTTP requests are automatically redirected to HTTPS. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
+
+                <h2>9. Data Retention</h2>
+                <p>Server logs are kept only as long as needed for security and troubleshooting and are removed by the hosting provider's regular log rotation. Contact-form messages are kept until they have been answered and are no longer needed, or until you ask us to delete them. Favorites and preferences are on your device, so we do not hold them.</p>
+
+                <h2>10. Children's Privacy</h2>
+                <p>Janna Services is a general-audience directory and is <strong>not directed to children under 13</strong> (or the equivalent minimum age in your country). We do not knowingly collect personal information from children. If you believe a child has submitted personal data through the contact form, please contact us so we can remove it.</p>
+
+                <h2>11. Your Rights</h2>
+                <p>Depending on where you live, you may have the right to ask for access to, correction of, deletion of, or restriction of the processing of your personal information. Contact us at the address below and we will respond within a reasonable time and in line with applicable law. You can also delete your favorites and language setting at any time by clearing the App's data in your device settings.</p>
 
                 <h2>12. International Users</h2>
-                <p>If you access the App from outside the country where it is operated, you understand that your information may be transferred to, stored, and processed in another jurisdiction with different data-protection laws.</p>
+                <p>If you use the App from outside the country where our server operates, you understand that your information may be transferred to, stored and processed in another jurisdiction with different data-protection laws.</p>
 
                 <h2>13. Changes to This Policy</h2>
-                <p>We may update this Privacy Policy from time to time to reflect changes in the App or applicable laws. The "Last updated" date at the top will always reflect the latest revision. Material changes will be highlighted within the App where appropriate. Your continued use of the App after an update constitutes acceptance of the revised policy.</p>
+                <p>We may update this policy to reflect changes to the App, the website or applicable law. The "Last updated" date above always shows the latest revision, and continued use after an update means you accept the revised policy.</p>
 
                 <h2>14. Contact Us</h2>
-                <p>If you have any questions, requests, or concerns about this Privacy Policy or your data, please contact us:</p>
+                <p>For any questions, requests or concerns about this policy or your data:</p>
                 <ul>
                     <li>Email: <a href="mailto:mostafa@vowalaa.com">mostafa@vowalaa.com</a></li>
                  </ul>

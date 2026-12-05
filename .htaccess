@@ -7,6 +7,12 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Force HTTPS. Certificate validation (AutoSSL / Let's Encrypt) must stay reachable over HTTP.
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/(acme-challenge|cpanel-dcv|pki-validation)/ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     # Hide the /public segment from the URL. Used when the subdomain's
     # document root points at the project root instead of public/.
     #
