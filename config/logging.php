@@ -69,7 +69,10 @@ return [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
-            'days' => 14,
+            // Retention in days. 0 keeps every daily file (nothing is deleted). Set LOG_DAILY_DAYS=30 (or the
+            // period the owner approves) in .env to have Laravel delete older daily files automatically.
+            'days' => (int) env('LOG_DAILY_DAYS', 0),
+            'permission' => 0640,
             'replace_placeholders' => true,
         ],
 

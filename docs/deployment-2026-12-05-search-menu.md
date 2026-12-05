@@ -112,3 +112,14 @@ Applied on the live account `newcangrow` (`/home/newcangrow/public_html`), backu
 - `resources/views/legal/privacy.blade.php`: log-retention sentence corrected (Laravel's `single` log has no rotation; cPanel archives access logs monthly; no fixed period is set). Previous version: `privacy.blade.php.before-retention-wording`.
 
 Open: `LOG_LEVEL=debug` and the unrotated `single` log channel; `.env` mode 644; contents of `raqmia/` and `janna-backend.zip` left in place for the owner to decide.
+
+## Final hardening (2026-12-05, pass 3)
+
+- `.env` mode 644 → 600 (PHP runs as the account user and the site has no config cache; every page and the admin session were verified afterwards). `LOG_LEVEL=debug` → `warning`, `LOG_CHANNEL=stack` → `daily`. Nothing else in `.env` changed. Backup: `env.before-final-hardening.bak` (600).
+- `config/logging.php` (committed): the `daily` channel's retention comes from `LOG_DAILY_DAYS` (default 0 = keep every file, nothing is deleted) and new log files are created with mode 0640. To enforce a retention period once the owner approves it, add `LOG_DAILY_DAYS=30` to `.env`. The old `storage/logs/laravel.log` is kept as it is (mode now 640).
+- Three different log systems exist on this account:
+  - Laravel application log: `storage/logs/laravel-YYYY-MM-DD.log`, warnings and errors only.
+  - Apache access logs: cPanel → Raw Access. They are archived monthly into `~/logs`, and the previous month's archive is removed at the end of each month, so roughly one to two months are kept.
+  - PHP error log: `~/logs/janna_af-devops_xyz.php.error.log`, which has no rotation configured.
+- Sabiha's Oven: 5 menu PNGs replaced by lossless WebP copies (`<name>-v2.webp`, 0 differing pixels) and only those 5 `provider_media.image` values repointed. Originals stay in `storage/app/public/providers/media` and `images-original/menu-*.png`; rollback: `menu-rollback.sql`.
+- Incident evidence for the `raqmia/` exposure: `~/backups/incident-raqmia-20261205` (mode 700) holds the file inventory, hashes, matched access-log lines and copies of every raw access-log archive with a SHA-256 manifest. Keep it after the end of the month: cPanel deletes the November archive from `~/logs` then.
