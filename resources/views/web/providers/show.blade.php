@@ -54,6 +54,21 @@
                 @endif
             </div>
 
+            {{-- Optional external menu link (http/https only); hidden when not set. --}}
+            @if ($provider->safe_menu_url)
+                <div class="row mt-2">
+                    <div class="col-12 col-md-auto">
+                        <a href="{{ $provider->safe_menu_url }}" target="_blank" rel="noopener noreferrer"
+                           class="btn btn-primary w-100 d-inline-flex align-items-center justify-content-center gap-2 px-4"
+                           style="border-radius: 12px" data-testid="external-menu-button">
+                            <i class="bi bi-book" aria-hidden="true"></i>
+                            <span>{{ __('messages.view_online_menu') }}</span>
+                            <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            @endif
+
             <hr>
 
             <div class="row">

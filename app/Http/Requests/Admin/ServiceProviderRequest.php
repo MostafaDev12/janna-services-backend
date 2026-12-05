@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Rules\SafeExternalUrl;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -30,6 +31,8 @@ class ServiceProviderRequest extends FormRequest
             'address_en'            => ['nullable', 'string', 'max:255'],
             'address_ar'            => ['nullable', 'string', 'max:255'],
             'location_url'          => ['nullable', 'url', 'max:255'],
+            // Optional external menu link; empty input clears it (stored as NULL).
+            'menu_url'              => ['nullable', 'string', 'max:'.SafeExternalUrl::MAX_LENGTH, new SafeExternalUrl()],
             'working_hours_en'      => ['nullable', 'string', 'max:255'],
             'working_hours_ar'      => ['nullable', 'string', 'max:255'],
             'cover_image'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
@@ -47,5 +50,17 @@ class ServiceProviderRequest extends FormRequest
             'is_featured' => $this->boolean('is_featured'),
             'is_active'   => $this->boolean('is_active'),
         ]);
+
+        // Only touch menu_url when the form sent it (or asked to remove it), so
+        // a request without the field never wipes an existing link.
+        if ($this->has('menu_url') || $this->boolean('remove_menu_url')) {
+            $menuUrl = $this->input('menu_url');
+            $this->merge([
+                // Trim; a blank field or the "remove" checkbox means "no link".
+                'menu_url' => $this->boolean('remove_menu_url') || ! is_string($menuUrl) || trim($menuUrl) === ''
+                    ? null
+                    : trim($menuUrl),
+            ]);
+        }
     }
 }

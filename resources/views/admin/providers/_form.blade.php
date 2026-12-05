@@ -73,6 +73,38 @@
         <input type="url" name="location_url" class="form-control" value="{{ old('location_url', $provider->location_url) }}">
     </div>
     <div class="col-md-6">
+        <label for="menu_url" class="form-label">
+            External Menu URL (Optional)
+            <span class="text-muted">·</span>
+            <span dir="rtl">رابط المنيو الإلكتروني (اختياري)</span>
+        </label>
+        <div class="input-group">
+            <input type="url" name="menu_url" id="menu_url" maxlength="2048" dir="ltr"
+                   class="form-control @error('menu_url') is-invalid @enderror"
+                   value="{{ old('menu_url', $provider->menu_url) }}"
+                   placeholder="https://example.com/menu" inputmode="url" autocomplete="off">
+            @if ($provider->safe_menu_url)
+                <a href="{{ $provider->safe_menu_url }}" target="_blank" rel="noopener noreferrer"
+                   class="btn btn-outline-secondary" title="Open current menu link">
+                    <i class="bi bi-box-arrow-up-right"></i> Open
+                </a>
+            @endif
+            @error('menu_url')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+        <div class="form-text">
+            Add an external menu link if this provider has an online menu.<br>
+            <span dir="rtl">أضف رابط المنيو الإلكتروني في حالة توفر منيو على موقع أو منصة خارجية.</span>
+        </div>
+        @if ($provider->menu_url)
+            <div class="form-check mt-1">
+                <input type="checkbox" name="remove_menu_url" value="1" id="remove_menu_url" class="form-check-input" @checked(old('remove_menu_url'))>
+                <label for="remove_menu_url" class="form-check-label">Remove menu link · <span dir="rtl">حذف رابط المنيو</span></label>
+            </div>
+        @endif
+    </div>
+    <div class="col-md-6">
         <label class="form-label">Cover image</label>
         <input type="file" name="cover_image" class="form-control" accept="image/*">
         @if ($provider->cover_image)

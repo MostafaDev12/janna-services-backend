@@ -21,12 +21,9 @@ class ProviderController extends Controller
             })
             ->when($request->boolean('featured'), fn ($q) => $q->featured())
             ->when($request->filled('area_type'), fn ($q) => $q->where('area_type', $request->string('area_type')))
-            ->when($request->filled('keyword'), function ($q) use ($request) {
-                $kw = '%'.$request->string('keyword').'%';
-                $q->where(fn ($w) => $w->where('name', 'like', $kw)
-                    ->orWhere('short_description', 'like', $kw)
-                    ->orWhere('description', 'like', $kw));
-            })
+            ->when($request->filled('keyword'), fn ($q) => $q->searchKeyword(
+                mb_substr((string) $request->string('keyword'), 0, SearchController::MAX_KEYWORD_LENGTH)
+            ))
             ->ordered()
             ->paginate(15);
 

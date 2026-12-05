@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasLocalizedFields;
+use App\Support\Search\SearchNormalizer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class Category extends Model
@@ -27,6 +29,11 @@ class Category extends Model
         'is_active',
     ];
 
+    /** Normalized search columns are internal; never serialize them. */
+    protected $hidden = ['search_name', 'search_text'];
+
+    private static ?bool $hasSearchColumns = null;
+
     protected $casts = [
         'is_active'  => 'boolean',
         'sort_order' => 'integer',
@@ -38,7 +45,25 @@ class Category extends Model
             if (empty($category->slug)) {
                 $category->slug = static::uniqueSlug($category->name, $category->id);
             }
+            $category->fillSearchColumns();
         });
+    }
+
+    /** Recompute `search_name` / `search_text` from the bilingual columns. */
+    public function fillSearchColumns(): void
+    {
+        static::$hasSearchColumns ??= Schema::hasColumn($this->getTable(), 'search_name');
+        if (! static::$hasSearchColumns) {
+            return;
+        }
+
+        $this->search_name = SearchNormalizer::joinNames([$this->name_ar, $this->name_en, $this->name]);
+        $this->search_text = SearchNormalizer::joinText([$this->description_ar, $this->description_en, $this->description]);
+    }
+
+    public static function flushSearchColumnCache(): void
+    {
+        static::$hasSearchColumns = null;
     }
 
     public static function uniqueSlug(string $name, ?int $ignoreId = null): string
@@ -73,11 +98,11 @@ class Category extends Model
 
     public function scopeActive($query)
     {
-        return $query->where('is_active', true);
+        return $query->where($this->qualifyColumn('is_active'), true);
     }
 
     public function scopeOrdered($query)
     {
-        return $query->orderBy('sort_order')->orderByDesc('id');
+        return $query->orderBy($this->qualifyColumn('sort_order'))->orderByDesc($this->qualifyColumn('id'));
     }
 }

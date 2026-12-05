@@ -16,13 +16,10 @@ class ServiceProviderController extends Controller
     public function index(Request $request): View
     {
         $providers = ServiceProvider::with('category')
-            ->when($request->filled('keyword'), function ($q) use ($request) {
-                $kw = '%'.$request->string('keyword').'%';
-                $q->where(fn ($w) => $w->where('name', 'like', $kw)
-                    ->orWhere('phone', 'like', $kw)
-                    ->orWhere('address', 'like', $kw));
-            })
-            ->when($request->filled('category'), fn ($q) => $q->where('category_id', $request->integer('category')))
+            // Same bilingual search as the public site, but including inactive
+            // providers and providers in inactive categories.
+            ->when($request->filled('keyword'), fn ($q) => $q->searchKeyword((string) $request->string('keyword'), false))
+            ->when($request->filled('category'), fn ($q) => $q->where('service_providers.category_id', $request->integer('category')))
             ->ordered()
             ->paginate(15)
             ->withQueryString();

@@ -19,6 +19,8 @@ class ProviderDetailsResource extends JsonResource
             'whatsapp'          => $this->whatsapp,
             'address'           => $this->localized('address'),
             'location_url'      => $this->location_url,
+            // Optional external menu link (http/https only); null when not set.
+            'menu_url'          => $this->safe_menu_url,
             'working_hours'     => $this->localized('working_hours'),
             'cover_image_url'   => $this->cover_image_url,
             'logo_url'          => $this->logo_url,

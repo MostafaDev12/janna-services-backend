@@ -70,4 +70,10 @@ return [
     'contact_message'       => 'Message',
     'contact_send'          => 'Send',
     'contact_sent'          => 'Thanks! Your message has been sent.',
+
+    // External menu link
+    'view_online_menu'      => 'View Online Menu',
+    'external_menu_url'     => 'External Menu URL (Optional)',
+    'external_menu_help'    => 'Add an external menu link if this provider has an online menu.',
+    'invalid_external_url'  => 'Enter a full link that starts with https:// (or http://).',
 ];

@@ -131,12 +131,14 @@ List all active providers (paginated, 15/page).
 | `category` | `pharmacies` | Filter by category slug |
 | `featured` | `1` | Only featured providers |
 | `area_type` | `inside_compound` or `near_compound` | Filter by location |
-| `keyword` | `coffee` | Search in name + descriptions |
+| `keyword` | `coffee` | Same bilingual search as `/api/search` (see §3) |
 
 **Response 200** — same shape as the category-providers endpoint above.
 
 ### GET `/api/providers/{slug}`
 Full provider details with grouped media.
+
+`menu_url` (added 2026-12-05) is the provider's optional external online-menu link: an absolute `https://` / `http://` URL, or `null`. It is independent of the uploaded `menu` images — a provider can have either, both or neither. Older app versions simply ignore the field.
 
 **Response 200**
 ```json
@@ -151,6 +153,7 @@ Full provider details with grouped media.
     "whatsapp": "+201500001111",
     "address": "Compound office",
     "location_url": "https://maps.google.com/?q=...",
+    "menu_url": null,
     "working_hours": "8:00 AM - 8:00 PM",
     "cover_image_url": "http://.../storage/providers/covers/xyz.jpg",
     "logo_url": null,
@@ -188,10 +191,23 @@ Possible `type` values: `gallery`, `menu`, `product`, `cover`, `banner`.
 
 ## 3. Search
 
-### GET `/api/search?keyword=`
-Search active providers by name, short_description, description or address.
+### GET `/api/search?keyword=&lang=&page=`
+Search active providers (in active categories). Paginated, 15 per page, same shape as `/api/providers`; `links` keep the `keyword`. If `keyword` is missing or blank the response is `{ "data": [] }` (no `links`/`meta`, unchanged from before).
 
-Returns the same shape as `/api/providers`. If `keyword` is missing or empty, `data` is `[]`.
+**Arabic and English are always searched together**, whatever `lang` is — `lang` only chooses the language of the returned fields. Searched (partial matches):
+
+- Provider: `name_ar`, `name_en`, `name`, `short_description_*`, `description_*`, `address_*`, `phone`, `whatsapp`.
+- The provider's category: `name_ar`, `name_en`, `name`, `description_*` — searching a category name ("صيدليات", "Pharmacies") returns its providers.
+
+Normalization (keyword and data alike): Arabic diacritics and Tatweel removed; `أ إ آ ٱ → ا`, `ى → ي`, `ة → ه`, `ؤ → و`, `ئ → ي`; Arabic-Indic `٠-٩` and Persian `۰-۹` digits → `0-9`; English lower-cased; whitespace collapsed. So `19011`, `١٩٠١١` and `۱۹۰۱۱` are equivalent, as are `صيدلية` / `صيدليه`. Conservative singular/plural stems (`صيدليات ↔ صيدلية`, `pharmacies ↔ pharmacy`, the article `ال`) and a short curated synonym list (e.g. pharmacy ↔ صيدلية) are applied; there is no fuzzy matching. Multi-word keywords require every word to match.
+
+Order: exact provider name → name starts with keyword → name contains keyword → category match → description / address / phone match; ties use the normal `sort_order`, newest first.
+
+Implementation: normalized copies are stored in `search_name` / `search_text` on `service_providers` and `categories` (kept current by the models on every save; `php artisan search:rebuild` recomputes them after bulk SQL edits). These columns are never returned by the API.
+
+```bash
+curl -G "https://janna.af-devops.xyz/api/search" --data-urlencode "keyword=صيد" -d lang=ar
+```
 
 ```json
 {

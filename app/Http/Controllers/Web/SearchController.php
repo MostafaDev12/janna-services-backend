@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Http\Controllers\Api\SearchController as ApiSearchController;
 use App\Http\Controllers\Controller;
 use App\Models\ServiceProvider;
 use Illuminate\Http\Request;
@@ -11,18 +12,14 @@ class SearchController extends Controller
 {
     public function __invoke(Request $request): View
     {
-        $keyword = trim((string) $request->input('keyword', ''));
+        $keyword = mb_substr(trim((string) $request->input('keyword', '')), 0, ApiSearchController::MAX_KEYWORD_LENGTH);
 
         $providers = collect();
 
         if ($keyword !== '') {
-            $kw = '%'.$keyword.'%';
             $providers = ServiceProvider::active()
                 ->with('category')
-                ->where(fn ($q) => $q->where('name', 'like', $kw)
-                    ->orWhere('short_description', 'like', $kw)
-                    ->orWhere('description', 'like', $kw)
-                    ->orWhere('address', 'like', $kw))
+                ->searchKeyword($keyword)
                 ->ordered()
                 ->paginate(12)
                 ->withQueryString();
