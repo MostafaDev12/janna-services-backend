@@ -337,3 +337,9 @@ If `provider` is set, the Flutter app should navigate the user to the provider d
 - For paginated endpoints, follow `meta.last_page` and `links.next`.
 - The `provider_media` `type` field lets the app render separate tabs (Gallery, Menu, Products) without an extra request — `/providers/{slug}` already groups them.
 - The `/search` endpoint paginates the same way as `/providers`, so a single shared list widget can render either.
+
+---
+
+## Appendix: `menu_url` validation decision
+
+`menu_url` accepts absolute `https://` links and, intentionally, plain `http://` links, because some small providers' menu pages are only available over HTTP. HTTPS is preferred (the admin placeholder shows `https://`). Everything else is rejected, both on save and again before output: `javascript:`, `data:`, `file:`, `ftp:`, relative paths, links with embedded credentials, whitespace or control characters, and anything over 2048 characters. Both clients open the link in the user's external browser; the website adds `rel="noopener noreferrer"`.
