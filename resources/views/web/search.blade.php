@@ -28,7 +28,7 @@
                 </div>
             @endforeach
         </div>
-        <div class="mt-4">{{ $providers->links() }}</div>
+        {{ $providers->links() }}
     @endif
 </div>
 @endsection

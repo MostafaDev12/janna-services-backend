@@ -34,5 +34,5 @@
         </table>
     </div>
 </div>
-<div class="mt-3">{{ $numbers->links() }}</div>
+{{ $numbers->links() }}
 @endsection

@@ -43,5 +43,5 @@
         </table>
     </div>
 </div>
-<div class="mt-3">{{ $messages->links() }}</div>
+{{ $messages->links() }}
 @endsection

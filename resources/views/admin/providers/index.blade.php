@@ -82,5 +82,5 @@
         </table>
     </div>
 </div>
-<div class="mt-3">{{ $providers->links() }}</div>
+{{ $providers->links() }}
 @endsection

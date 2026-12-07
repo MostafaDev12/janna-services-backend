@@ -51,6 +51,6 @@
         @endforelse
     </div>
 
-    <div class="mt-4">{{ $providers->links() }}</div>
+    {{ $providers->links() }}
 </div>
 @endsection

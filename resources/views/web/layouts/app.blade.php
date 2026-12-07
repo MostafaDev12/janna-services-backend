@@ -113,6 +113,7 @@
         .bi-star-fill.text-warning { color: var(--brand-secondary) !important; }
         .number-card { border:0; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.05); }
         .form-control:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 .2rem var(--brand-primary-soft); }
+@include('pagination.styles')
     </style>
     @if ($isRtl)
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">

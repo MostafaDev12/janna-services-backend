@@ -14,7 +14,7 @@ class BannerController extends Controller
 {
     public function index(): View
     {
-        $banners = Banner::with('provider')->ordered()->paginate(15);
+        $banners = Banner::with('provider')->ordered()->paginate(15)->withQueryString();
         return view('admin.banners.index', compact('banners'));
     }
 

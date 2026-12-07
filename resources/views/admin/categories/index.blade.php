@@ -55,5 +55,5 @@
         </table>
     </div>
 </div>
-<div class="mt-3">{{ $categories->links() }}</div>
+{{ $categories->links() }}
 @endsection

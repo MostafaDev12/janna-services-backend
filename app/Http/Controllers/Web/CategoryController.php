@@ -21,7 +21,8 @@ class CategoryController extends Controller
         $providers = $category->providers()
             ->active()
             ->ordered()
-            ->paginate(12);
+            ->paginate(12)
+            ->withQueryString();
 
         return view('web.categories.show', compact('category', 'providers'));
     }

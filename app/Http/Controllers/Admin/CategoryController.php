@@ -13,7 +13,7 @@ class CategoryController extends Controller
 {
     public function index(): View
     {
-        $categories = Category::ordered()->paginate(15);
+        $categories = Category::ordered()->paginate(15)->withQueryString();
         return view('admin.categories.index', compact('categories'));
     }
 

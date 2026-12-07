@@ -11,7 +11,7 @@ class ContactMessageController extends Controller
 {
     public function index(): View
     {
-        $messages = ContactMessage::latest()->paginate(20);
+        $messages = ContactMessage::latest()->paginate(20)->withQueryString();
         return view('admin.messages.index', compact('messages'));
     }
 

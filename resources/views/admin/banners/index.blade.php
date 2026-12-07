@@ -38,5 +38,5 @@
         </table>
     </div>
 </div>
-<div class="mt-3">{{ $banners->links() }}</div>
+{{ $banners->links() }}
 @endsection

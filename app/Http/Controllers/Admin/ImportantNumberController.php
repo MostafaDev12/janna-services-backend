@@ -12,7 +12,7 @@ class ImportantNumberController extends Controller
 {
     public function index(): View
     {
-        $numbers = ImportantNumber::ordered()->paginate(20);
+        $numbers = ImportantNumber::ordered()->paginate(20)->withQueryString();
         return view('admin.important_numbers.index', compact('numbers'));
     }
 
